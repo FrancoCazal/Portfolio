@@ -12,21 +12,21 @@ Lambaré, Paraguay · GMT-3 · remote · [francocazal.com](https://francocazal.c
 
 | | What | Proof |
 |---|---|---|
-| **ai** | LangGraph agents, hybrid RAG (pgvector + BM25), golden-set evals, cost-aware model routing (Bedrock and Vertex AI in WhisperDocs) | [Focal Point](https://github.com/FrancoCazal/focalpoint-case-study) · [WhisperDocs](https://github.com/FrancoCazal/WhisperDocs) · [SilentOps](https://github.com/FrancoCazal/SilentOps) |
+| **ai** | LangGraph and tool-calling agents, hybrid RAG (pgvector + Postgres full-text search), golden-set evals, cost-aware model routing (Bedrock and Vertex AI in WhisperDocs) | [Focal Point](https://github.com/FrancoCazal/focalpoint-case-study) · [WhisperDocs](https://github.com/FrancoCazal/WhisperDocs) · [SilentOps](https://github.com/FrancoCazal/SilentOps) |
 | **ml** | scikit-learn, gradient boosting (LightGBM), conformal prediction, rolling-origin backtests with leakage tests | [Blindside](https://github.com/FrancoCazal/Blindside) · [AgroBuy](https://github.com/FrancoCazal/AgroBuy) |
 | **backend** | Python (FastAPI, Django, Celery), PostgreSQL, Redis, schema-per-tenant isolation | [Focal Point](https://github.com/FrancoCazal/focalpoint-case-study) · [WhisperDocs](https://github.com/FrancoCazal/WhisperDocs) · [Urban Attic](https://github.com/FrancoCazal/UrbanAttic) |
 | **cloud** | AWS (EC2, RDS, S3, SES) provisioned with Terraform, Docker, GitHub Actions | [Focal Point](https://github.com/FrancoCazal/focalpoint-case-study) · [WhisperDocs](https://github.com/FrancoCazal/WhisperDocs) · [Urban Attic](https://github.com/FrancoCazal/UrbanAttic) |
-| **front** | React + TypeScript, when the product needs a front | [Focal Point](https://github.com/FrancoCazal/focalpoint-case-study) · [Blindside](https://github.com/FrancoCazal/Blindside) · [Urban Attic](https://github.com/FrancoCazal/UrbanAttic) |
+| **front** | React + TypeScript, when the product needs a front | [Blindside](https://github.com/FrancoCazal/Blindside) · [Urban Attic](https://github.com/FrancoCazal/UrbanAttic) |
 
 ---
 
 ## Experience
 
-**Co-founder & Founding Engineer · Focal Point** · Dec 2023 – Sep 2026
+**Founding Engineer · Backend & AI · Focal Point** · Dec 2023 – Sep 2026
 Multi-tenant ERP SaaS with production-grade agentic AI workflows. The company continues; my role ended in September 2026.
 
-**Freelance · Custom Platforms & Web** · Dec 2023 – now
-Custom software platforms for public and private institutions, built end to end: data model, backend, working frontends, data integration and ETL pipelines, deploys. Plus web development: websites and landing pages for businesses.
+**Freelance · Software Development & IT Consulting** · Client projects · Remote · Dec 2023 – now
+Custom software platforms for public and private institutions, built end to end: scoping, architecture and proposals for clients, then data model, backend, working frontends, data integration and ETL pipelines, deploys. Plus web development: websites and landing pages for businesses.
 
 ---
 
@@ -34,11 +34,11 @@ Custom software platforms for public and private institutions, built end to end:
 
 ### Focal Point · multi-tenant ERP SaaS with WhatsApp AI agents
 
-*Co-founder & Founding Engineer · Dec 2023 – Sep 2026 · production.* Schema-per-tenant ERP with inventory, sales, CRM, HR, finance, SIFEN-compliant electronic invoicing, and a LangGraph agent that answers customers and places real orders over WhatsApp. I co-founded Focal Point with my partners and built its backend and AI.
+*Founding Engineer · Backend & AI · Dec 2023 – Sep 2026 · production.* Schema-per-tenant ERP with inventory, sales, CRM, finance, reports, SIFEN-compliant electronic invoicing, online payments and a per-tenant ecommerce storefront, plus a LangGraph agent that answers customers and places real orders over WhatsApp. As Focal Point's founding engineer, I built its backend and AI.
 
-**Stack** · Django 5 · DRF · Channels · Next.js · PostgreSQL 17 (`django-tenants`) · Valkey/Redis · LangGraph + OpenAI · Meta WhatsApp Cloud API · PagoPar · AWS (EC2, RDS, ElastiCache, S3, CloudFront, SES) · Terraform · GitHub Actions · Sentry + Prometheus + Grafana
+**Stack** · Django 5 · DRF · Channels · Next.js · PostgreSQL 17 (`django-tenants`) · Valkey/Redis · LangGraph + LangChain + OpenAI · Meta WhatsApp Cloud API · PagoPar · AWS (EC2, RDS, ElastiCache, S3, CloudFront, SES) · Terraform · GitHub Actions · Sentry + structlog + Prometheus + Grafana
 
-**Result** · Live in production with real businesses. Five subscriptions replaced by one product, and a customer-facing agent available 24/7.
+**Result** · Live in production with multiple businesses. Five subscriptions replaced by one product, and a customer-facing agent available 24/7.
 
 **Why it's interesting** · Real multi-tenant isolation (PostgreSQL schemas instead of `tenant_id` columns). SIFEN integration as a bounded context. Per-tenant AI cost tracking. EC2 + Terraform sized to the actual problem.
 
@@ -64,11 +64,11 @@ Custom software platforms for public and private institutions, built end to end:
 
 *AI Tinkerers Agents, Everywhere global hackathon · Sep 2026 · team of four. My part (R1): the detector, the agent loop, prompts, read tools, provider fallback and the eval harness, plus the spec and the frozen contracts.* Lives in the operations Slack of a refrigerated logistics hub. A deterministic detector finds the shift handover that was never written and records the evidence of that absence; an agent proposes a sourced handover document, work-order reassignments and the Slack notice. Nothing is written until a supervisor approves.
 
-**Stack** · TypeScript · Node.js · CopilotKit (Channels, BuiltInAgent) · Slack · MCP (Ambiguous workspace) · Auth0 M2M · Gemini 2.5 Flash with Pro fallback · Next.js
+**Stack** · TypeScript · Node.js · CopilotKit (Channels, BuiltInAgent) · Slack · MCP (Ambiguous workspace) · Auth0 M2M · Gemini 2.5 Flash with provider fallback · Next.js
 
 **Result** · The full loop ran end to end against the live workspace with Gemini 2.5 Flash, and replaying an approval executed nothing twice. The 15-case golden set passes 15/15 against a scripted model and 5/15 against Gemini 2.5 Flash, reported separately.
 
-**Why it's interesting** · The model cannot write: its only action tool is `propose_action`, and every write crosses one boundary with an Auth0 scope per action and an idempotency key. 310 offline tests, CI on every push.
+**Why it's interesting** · The model cannot write: its only action tool is `propose_action`, and every write crosses one boundary with an Auth0 scope per action and an idempotency key. 305 offline tests, CI on every push.
 
 [Repo →](https://github.com/FrancoCazal/SilentOps)
 
@@ -76,13 +76,13 @@ Custom software platforms for public and private institutions, built end to end:
 
 ### WhisperDocs · agentic RAG over your documents
 
-*Solo · built April–May 2026 · published as a snapshot · runs locally with Docker Compose.* Document Q&A from a chat UI or WhatsApp, with an explicit LangGraph state machine, hybrid retrieval, per-node model routing and token-level SSE streaming. It cites every claim to a retrieved chunk and refuses when the documents do not hold the answer.
+*Solo · April–November 2026 · 161 commits · runs locally with Docker Compose.* Document Q&A from a chat UI or WhatsApp, with an explicit LangGraph state machine, hybrid retrieval, per-node model routing and token-level SSE streaming. It cites every claim to a retrieved chunk and refuses when the documents do not hold the answer.
 
-**Stack** · FastAPI · PostgreSQL + pgvector · LangGraph · Gemini (Vertex AI) + AWS Bedrock (Claude) · OpenAI embeddings · Twilio (WhatsApp) · React + TanStack Router · structlog · Prometheus
+**Stack** · FastAPI · PostgreSQL + pgvector · LangGraph · AWS Bedrock (Claude, Nova) + Gemini (Vertex AI) · OpenAI embeddings · Twilio (WhatsApp) · React + TanStack Router · structlog · Prometheus
 
-**Result** · On eval run `b2b0899a` (50 golden questions), an LLM judge scored 96% answer accuracy and a 6% hallucination rate, with retrieval precision and recall of 91.5% and 92.1%, 9.1 s p95 latency and $0.63 for the whole set. It is one run of a stochastic pipeline: the seven full runs that day ranged from 80% to 96% accuracy, and the run predates the published snapshot. 58 offline tests run in CI on every push.
+**Result** · Over a series of five runs on the 50-question golden set, an LLM judge scored 97.6% mean answer accuracy (96–98% per run) and 2% unsupported claims over all items (1/50; 0% in scope). Retrieval precision@5 and recall@5 were 91.7% and 93.5%, the 9 out-of-scope questions were refused in every run, p95 latency was 6.6–7.1 s (18.1 s in the first run), and generation cost $0.51 per run. The reports are in [`eval/reports/2026-11-12_series/`](https://github.com/FrancoCazal/WhisperDocs/tree/main/eval/reports/2026-11-12_series). 878 tests run in CI on every push.
 
-**Why it's interesting** · Hybrid retrieval (vector + BM25 + RRF + optional cross-encoder rerank + MMR). Gemini for cheap hot-path nodes, Bedrock for grounded generation. Per-call cost is persisted at request time. The design decisions are recorded in four ADRs.
+**Why it's interesting** · Hybrid retrieval: pgvector (HNSW) and Postgres full-text search (`ts_rank_cd`) fused with RRF, with cross-encoder rerank and MMR optional and off by default. Models run on Bedrock by default: Claude Haiku 4.5 on the hot path, Claude Sonnet 4.6 for grounded answers and Amazon Nova 2 Lite as the eval judge; any node can move to Gemini on Vertex AI. Per-call cost is persisted at request time. The design decisions are recorded in 8 ADRs.
 
 [Repo →](https://github.com/FrancoCazal/WhisperDocs)
 
@@ -121,7 +121,7 @@ Custom software platforms for public and private institutions, built end to end:
 - AWS Certified Solutions Architect – Associate (October 2026), after Cloud Practitioner and AI Practitioner earlier in the year.
 - Finished the FIUNA Machine Learning & Deep Learning diploma. Capstone: [Blindside](https://github.com/FrancoCazal/Blindside).
 - Two AI Tinkerers hackathons in 2026: [AgroBuy](https://github.com/FrancoCazal/AgroBuy), 1st place at San Lorenzo x FIUNA Deep Dive (April), and [SilentOps](https://github.com/FrancoCazal/SilentOps) at the Agents, Everywhere global hackathon (September).
-- Community: member of AI Tinkerers San Lorenzo and the FIUNA computing club, volunteer at AWS UG Paraguay, attendee at AI Tinkerers Asunción and GDG Asunción.
+- Community: member of AI Tinkerers San Lorenzo and the FIUNA Programming Club, volunteer at AWS Community Day Paraguay 2026, attendee at AI Tinkerers Asunción and GDG Asunción.
 
 ---
 
@@ -131,11 +131,12 @@ Custom software platforms for public and private institutions, built end to end:
 
 **Degrees & diplomas**
 - Diploma in Machine Learning & Deep Learning · FIUNA · completed 2026 · capstone: [Blindside](https://github.com/FrancoCazal/Blindside)
-- Industrial Engineering · FIUNA · since 2022 · expected 2027
+- Industrial Engineering · FIUNA · since 2021 · expected 2027 · coursework: [C++ (2022)](https://github.com/FrancoCazal/cpp-fundamentals) · [statistics with Excel and pandas (2023)](https://github.com/FrancoCazal/eda-fundamentals)
 
 **Courses**
 - Anthropic Academy · Claude API, Claude Code, MCP, agent design · 2025
 - Python and Cloud Computing (AWS) · CoderHouse · 2024
+- Basic Python Programming · MITIC · 2022
 
 **Self-taught** · Django REST Framework · FastAPI · LangGraph · GraphQL, from the docs and shipped projects
 
@@ -147,7 +148,7 @@ Custom software platforms for public and private institutions, built end to end:
 - LinkedIn · [linkedin.com/in/francocazal](https://www.linkedin.com/in/francocazal)
 - GitHub · [@FrancoCazal](https://github.com/FrancoCazal)
 - Portfolio site · [francocazal.com](https://francocazal.com) (English, with every page in Spanish under `/es`)
-- Languages · English (C2) · Spanish (native)
+- Languages · English (C2, [EF SET 73/100](https://cert.efset.org/en/FkZ5Lo)) · Spanish (native)
 
 ---
 
