@@ -76,13 +76,13 @@ Custom software platforms for public and private institutions, built end to end:
 
 ### WhisperDocs · agentic RAG over your documents
 
-*Solo · April–November 2026 · 161 commits · runs locally with Docker Compose.* Document Q&A from a chat UI or WhatsApp, with an explicit LangGraph state machine, hybrid retrieval, per-node model routing and token-level SSE streaming. It cites every claim to a retrieved chunk and refuses when the documents do not hold the answer.
+*Solo · April–November 2026 · 164 commits · runs locally with Docker Compose.* Document Q&A from a chat UI or WhatsApp, with an explicit LangGraph state machine, hybrid retrieval, per-node model routing and token-level SSE streaming. It cites every claim to a retrieved chunk and refuses when the documents do not hold the answer. An MCP server opens the same knowledge base to Claude Code, Claude Desktop and Cursor.
 
-**Stack** · FastAPI · PostgreSQL + pgvector · LangGraph · AWS Bedrock (Claude, Nova) + Gemini (Vertex AI) · OpenAI embeddings · Twilio (WhatsApp) · React + TanStack Router · structlog · Prometheus
+**Stack** · FastAPI · PostgreSQL + pgvector · LangGraph · AWS Bedrock (Claude, Nova) + Gemini (Vertex AI) · OpenAI embeddings · Twilio (WhatsApp) · React + TanStack Router · structlog · Prometheus + Grafana · OpenTelemetry + Langfuse · MCP
 
 **Result** · Over a series of five runs on the 50-question golden set, an LLM judge scored 97.6% mean answer accuracy (96–98% per run) and 2% unsupported claims over all items (1/50; 0% in scope). Retrieval precision@5 and recall@5 were 91.7% and 93.5%, the 9 out-of-scope questions were refused in every run, p95 latency was 6.6–7.1 s (18.1 s in the first run), and generation cost $0.51 per run. The reports are in [`eval/reports/2026-11-12_series/`](https://github.com/FrancoCazal/WhisperDocs/tree/main/eval/reports/2026-11-12_series). 878 tests run in CI on every push.
 
-**Why it's interesting** · Hybrid retrieval: pgvector (HNSW) and Postgres full-text search (`ts_rank_cd`) fused with RRF, with cross-encoder rerank and MMR optional and off by default. Models run on Bedrock by default: Claude Haiku 4.5 on the hot path, Claude Sonnet 4.6 for grounded answers and Amazon Nova 2 Lite as the eval judge; any node can move to Gemini on Vertex AI. Per-call cost is persisted at request time. The design decisions are recorded in 8 ADRs.
+**Why it's interesting** · Hybrid retrieval: pgvector (HNSW) and Postgres full-text search (`ts_rank_cd`) fused with RRF, with cross-encoder rerank and MMR optional and off by default. Models run on Bedrock by default: Claude Haiku 4.5 on the hot path, Claude Sonnet 4.6 for grounded answers and Amazon Nova 2 Lite as the eval judge; any node can move to Gemini on Vertex AI. Each search turn's generation cost is persisted at request time, and its OpenTelemetry trace prices every model and embedding call. The design decisions are recorded in 8 ADRs.
 
 [Repo →](https://github.com/FrancoCazal/WhisperDocs)
 
