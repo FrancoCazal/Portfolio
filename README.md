@@ -62,7 +62,7 @@ RAG assistants over client documents, built on WhisperDocs, my agentic RAG engin
 
 ### Blindside · perishable demand forecasting that recovers censored demand
 
-*Capstone · FIUNA Applied Machine Learning & Deep Learning Diploma · 2026 · solo.* Forecasts demand per store and product for perishables. It first recovers the demand hidden by stockouts (sales read zero, demand was not), then turns the forecast into an order quantity at the critical fractile `q* = Cu / (Cu + Co)`, inside a calibrated conformal band.
+*Capstone · FIUNA Diploma in Applied Machine Learning & Deep Learning · 2026 · solo.* Forecasts demand per store and product for perishables. It first recovers the demand hidden by stockouts (sales read zero, demand was not), then turns the forecast into an order quantity at the critical fractile `q* = Cu / (Cu + Co)`, inside a calibrated conformal band.
 
 **Stack** · Python · LightGBM (one global quantile model over 3,066 series) · conformalized quantile regression · FastAPI · Streamlit · React · Docker
 
@@ -145,7 +145,7 @@ Built solo between November 26 and 30, around one idea: the model proposes, a pe
 
 - writegate is on npm since December 2026, after the five open-source tools of November.
 - AWS Certified Solutions Architect – Associate (October 2026), after Cloud Practitioner and AI Practitioner earlier in the year.
-- Finished the FIUNA Machine Learning & Deep Learning diploma. Capstone: [Blindside](https://github.com/FrancoCazal/Blindside).
+- Finished the FIUNA Diploma in Applied Machine Learning & Deep Learning. Capstone: [Blindside](https://github.com/FrancoCazal/Blindside).
 - Two AI Tinkerers hackathons in 2026: [AgroBuy](https://github.com/FrancoCazal/AgroBuy), 1st place at San Lorenzo x FIUNA Deep Dive (April), and [SilentOps](https://github.com/FrancoCazal/SilentOps) at the Agents, Everywhere global hackathon (September).
 - Community: member of AI Tinkerers San Lorenzo and the FIUNA Programming Club, volunteer at AWS Community Day Paraguay 2026, attendee at AI Tinkerers Asunción and GDG Asunción.
 - Open to remote AI engineering, AI backend and cloud roles.
@@ -157,7 +157,7 @@ Built solo between November 26 and 30, around one idea: the model proposes, a pe
 **Certifications** · AWS Certified Solutions Architect – Associate (2026) · AWS Certified AI Practitioner (2026) · AWS Certified Cloud Practitioner (2026)
 
 **Degrees & diplomas**
-- Diploma in Machine Learning & Deep Learning · FIUNA · completed 2026 · capstone: [Blindside](https://github.com/FrancoCazal/Blindside)
+- Diploma in Applied Machine Learning & Deep Learning · FIUNA · completed 2026 · capstone: [Blindside](https://github.com/FrancoCazal/Blindside)
 - Industrial Engineering · FIUNA · since 2021 · expected 2027 · coursework: [C++ (2022)](https://github.com/FrancoCazal/cpp-fundamentals) · [statistics with Excel and pandas (2023)](https://github.com/FrancoCazal/eda-fundamentals)
 
 **Courses**
