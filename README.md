@@ -2,7 +2,7 @@
 
 **AI Engineer · applied AI: agentic systems & RAG in production**
 
-I take applied AI from prototype to production: agents and RAG measured with evals, ML models measured against baselines, and the Python backends and AWS infrastructure they run on.
+I take applied AI from prototype to production: agents and RAG measured with evals, ML models measured against baselines, and the Python backends and AWS infrastructure they run on. 3 years of professional experience, and 4+ years programming, since 2022.
 
 Lambaré, Paraguay · GMT-3 · remote · [francocazal.com](https://francocazal.com) · [LinkedIn](https://www.linkedin.com/in/francocazal) · [GitHub](https://github.com/FrancoCazal) · contact@francocazal.com
 
